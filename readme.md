@@ -20,7 +20,7 @@
 
 </div>
 
-[![Badge OSC](https://img.shields.io/badge/Evaluate-24243B?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTIiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8yODIxXzMxNjcyKSIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI3IiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjIiLz4KPGRlZnM%2BCjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8yODIxXzMxNjcyIiB4MT0iMTIiIHkxPSIwIiB4Mj0iMTIiIHkyPSIyNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjQzE4M0ZGIi8%2BCjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzREQzlGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM%2BCjwvc3ZnPgo%3D)](https://app.osaas.io/browse/eyevinn-s3-sync)
+[![Badge OSC](https://img.shields.io/badge/Evaluate-24243B?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTIiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8yODIxXzMxNjcyKSIvPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI3IiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjIiLz4KPGRlZnM%2BCjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8yODIxXzMxNjcyIiB4MT0iMTIiIHkxPSIwIiB4Mj0iMTIiIHkyPSIyNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjQzE4M0ZGIi8%2BCjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzREQzlGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM%2BCjwvc3ZnPgo%3D)](https://www.liivo.ai/service/eyevinn-s3-sync.html)
 
 Sync files on one S3 bucket to another S3 bucket with support for large files, session tokens, and single file operations.
 
@@ -177,7 +177,7 @@ Files larger than 500MB are automatically processed using chunked copying with t
 
 ## Eyevinn Open Source Cloud
 
-Looking for a hassle-free way to sync S3 buckets without installing anything locally? The S3 Sync service is also available as a managed web service in [Eyevinn Open Source Cloud](https://www.osaas.io).
+Looking for a hassle-free way to sync S3 buckets without installing anything locally? The S3 Sync service is also available as a managed web service in [Eyevinn Open Source Cloud](https://www.liivo.ai/).
 
 ### Why Use OSC?
 
@@ -188,7 +188,7 @@ Looking for a hassle-free way to sync S3 buckets without installing anything loc
 
 ### Getting Started with OSC
 
-1. **Sign up** for a free account at [app.osaas.io](https://app.osaas.io)
+1. **Sign up** for a free account at [https://cloud.liivo.ai/](https://cloud.liivo.ai/)
 
 2. **Create credential secrets** for your source bucket:
 
@@ -202,7 +202,7 @@ Looking for a hassle-free way to sync S3 buckets without installing anything loc
 
 4. **Launch the S3 Sync service**:
 
-   - Browse to the [S3 Sync service](https://app.osaas.io/browse/eyevinn-s3-sync)
+   - Browse to the [S3 Sync service](https://www.liivo.ai/service/eyevinn-s3-sync.html)
    - Configure your source and destination bucket URLs
    - Reference your stored credentials
    - Optional: Configure regions, endpoints, and other advanced settings
