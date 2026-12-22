@@ -111,6 +111,18 @@ or session token. The exit code is 1 when any bucket failed, otherwise 0.
 Without `--all-buckets` the behaviour is unchanged, including exit code 0 on
 error.
 
+#### Public destination addresses only
+
+Add `public-dest-only=1` to the destination URL
+(`s3://dest-bucket/instance/?public-dest-only=1`) to connect to the destination
+only when it is a public address. Every new connection resolves the host name,
+checks all answers and connects to a checked address. An IP literal in the
+destination endpoint is checked the same way. If any answer is not globally
+routable, or the lookup fails or is empty, nothing is sent and each bucket is
+reported as failed (exit code 1). The source is not restricted. Without
+`--all-buckets` the parameter makes the run exit with code 1 before connecting,
+because the AWS CLI resolves names itself.
+
 ### With Session Tokens (for temporary credentials)
 
 ```bash
