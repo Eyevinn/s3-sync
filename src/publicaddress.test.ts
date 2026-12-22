@@ -148,8 +148,8 @@ describe('public-dest-only guard', () => {
     return {
       s3url: new URL('s3://backup/instance/?public-dest-only=1'),
       s3endpoint: `http://${DEST_HOST}:${port}`,
-      s3accessKey: 'a',
-      s3secretKey: 'b',
+      s3accessKey: 'ACCESSKEY',
+      s3secretKey: 'SECRETKEY',
       publicAddressOnly: true,
       ...extra
     };
@@ -166,8 +166,8 @@ describe('public-dest-only guard', () => {
       // the source is private (loopback) and not guarded
       source: {
         s3endpoint: `http://127.0.0.1:${port}`,
-        s3accessKey: 'a',
-        s3secretKey: 'b'
+        s3accessKey: 'ACCESSKEY',
+        s3secretKey: 'SECRETKEY'
       },
       dest,
       deleteOnDest: true,
@@ -191,14 +191,12 @@ describe('public-dest-only guard', () => {
     server = undefined;
   });
 
-  it.each([
-    '8.8.8.8',
-    PUBLIC_V4.address,
-    PUBLIC_V6.address,
-    '::ffff:8.8.8.8'
-  ])('treats %s as public', (address) => {
-    expect(isPublicAddress(address)).toBe(true);
-  });
+  it.each(['8.8.8.8', PUBLIC_V4.address, PUBLIC_V6.address, '::ffff:8.8.8.8'])(
+    'treats %s as public',
+    (address) => {
+      expect(isPublicAddress(address)).toBe(true);
+    }
+  );
 
   it.each([
     '0.0.0.0',

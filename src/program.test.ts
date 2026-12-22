@@ -155,7 +155,9 @@ describe('cli', () => {
         doSync: jest.fn(),
         syncAllBuckets
       });
-      expect(syncAllBuckets.mock.calls[0][0].dest.publicAddressOnly).toBe(false);
+      expect(syncAllBuckets.mock.calls[0][0].dest.publicAddressOnly).toBe(
+        false
+      );
     });
 
     it('exits 1 without running doSync when not in all-buckets mode', async () => {
