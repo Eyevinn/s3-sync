@@ -124,6 +124,53 @@ describe('cli', () => {
     expect(printed).toContain('S3SYNC_SUMMARY');
   });
 
+  describe('public-dest-only=1', () => {
+    const ok = () =>
+      jest
+        .fn()
+        .mockResolvedValue({ mode: 'all-buckets', buckets: [], failed: 0 });
+
+    it('is read from the destination in the cmdLineArgs string', async () => {
+      const syncAllBuckets = ok();
+      const cmdLineArgs =
+        '--all-buckets --delete s3://dest-bucket/instance/?public-dest-only=1';
+      await run(cmdLineArgs.split(/\s+/), {
+        doSync: jest.fn(),
+        syncAllBuckets
+      });
+      const opts = syncAllBuckets.mock.calls[0][0];
+      expect(opts.dest.publicAddressOnly).toBe(true);
+      expect(opts.dest.s3url.hostname).toBe('dest-bucket');
+      expect(opts.dest.s3url.pathname).toBe('/instance/');
+      expect(opts.source.publicAddressOnly).toBeUndefined();
+      const lines = (console.log as jest.Mock).mock.calls.filter((c) =>
+        String(c[0]).startsWith('public-dest-only=1')
+      );
+      expect(lines).toHaveLength(1);
+    });
+
+    it('is off without the parameter', async () => {
+      const syncAllBuckets = ok();
+      await run(['--all-buckets', 's3://d/p/'], {
+        doSync: jest.fn(),
+        syncAllBuckets
+      });
+      expect(syncAllBuckets.mock.calls[0][0].dest.publicAddressOnly).toBe(
+        false
+      );
+    });
+
+    it('exits 1 without running doSync when not in all-buckets mode', async () => {
+      const doSync = jest.fn();
+      await run(['s3://src/a/', 's3://dst/b/?public-dest-only=1'], {
+        doSync,
+        syncAllBuckets: jest.fn()
+      });
+      expect(doSync).not.toHaveBeenCalled();
+      expect(process.exitCode).toBe(1);
+    });
+  });
+
   describe('without --all-buckets (unchanged behaviour)', () => {
     it('passes source and dest to doSync', async () => {
       const doSync = jest.fn().mockResolvedValue(undefined);

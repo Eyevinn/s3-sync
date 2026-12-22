@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, rmSync } from 'fs';
 import { join } from 'path';
 import { createS3cmdArgs } from './util';
+import { publicOnlyRequestHandler } from './publicaddress';
 import { spawnSync } from 'child_process';
 import {
   S3Client,
@@ -27,6 +28,9 @@ export interface BucketConfig {
   s3accessKey?: string;
   s3secretKey?: string;
   s3sessionToken?: string;
+  // Connect to public addresses only (destination opt-in, public-dest-only=1).
+  // Honoured by the SDK clients, not by the AWS CLI.
+  publicAddressOnly?: boolean;
 }
 
 export interface SyncOptions {
@@ -67,6 +71,10 @@ export function createS3Client(config: BucketConfig): S3Client {
   if (config.s3endpoint) {
     clientConfig.endpoint = config.s3endpoint;
     clientConfig.forcePathStyle = true;
+  }
+
+  if (config.publicAddressOnly) {
+    clientConfig.requestHandler = publicOnlyRequestHandler();
   }
 
   return new S3Client(clientConfig);

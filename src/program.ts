@@ -6,6 +6,10 @@ import {
   sanitizeError,
   syncAllBuckets
 } from './allbuckets';
+import {
+  PUBLIC_DEST_ONLY_PARAM,
+  wantsPublicAddressOnly
+} from './publicaddress';
 
 export interface CliDeps {
   doSync: typeof doSync;
@@ -123,9 +127,16 @@ export function buildCli(deps: CliDeps = { doSync, syncAllBuckets }): Command {
           destCfg.s3sessionToken
         ];
         try {
+          const destUrl = new URL(destArg);
+          const publicAddressOnly = wantsPublicAddressOnly(destUrl);
+          if (publicAddressOnly) {
+            console.log(
+              `${PUBLIC_DEST_ONLY_PARAM}=1: connecting to public destination addresses only`
+            );
+          }
           const summary = await deps.syncAllBuckets({
             source: sourceCfg,
-            dest: { ...destCfg, s3url: new URL(destArg) },
+            dest: { ...destCfg, s3url: destUrl, publicAddressOnly },
             include: parseList(options.include || process.env.INCLUDE_BUCKETS),
             exclude: parseList(options.exclude || process.env.EXCLUDE_BUCKETS),
             deleteOnDest:
@@ -152,9 +163,18 @@ export function buildCli(deps: CliDeps = { doSync, syncAllBuckets }): Command {
         cli.error("error: missing required argument 'dest'");
       }
       try {
+        const destUrl = new URL(dest);
+        // The AWS CLI resolves names itself, so the guard cannot apply to it
+        if (wantsPublicAddressOnly(destUrl)) {
+          console.log(
+            `${PUBLIC_DEST_ONLY_PARAM}=1 is only supported with --all-buckets, nothing was copied`
+          );
+          process.exitCode = 1;
+          return;
+        }
         await deps.doSync({
           source: { ...sourceCfg, s3url: new URL(source) },
-          dest: { ...destCfg, s3url: new URL(dest) },
+          dest: { ...destCfg, s3url: destUrl },
           stagingDir,
           singleFile: options.singleFile,
           awsCliPath: process.env.AWS_CLI_PATH || options.awsCliPath

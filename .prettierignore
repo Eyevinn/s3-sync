@@ -1,2 +1,4 @@
 dist/
 .claude/
+.github/workflows/sync-fork-on-merge.yml
+.github/workflows/sync-fork.yml
