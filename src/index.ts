@@ -84,6 +84,24 @@ function objectKey(cfg: BucketConfig): string {
   return cfg.key !== undefined ? cfg.key : cfg.s3url.pathname.substring(1);
 }
 
+// Never run through a shell: URLs, keys and endpoints are passed to the AWS CLI
+// as they are. PATH is handed over so that `aws` is looked up in it.
+function runAwsCli(awsCliPath: string, args: string[], config: BucketConfig) {
+  const result = spawnSync(awsCliPath, args, {
+    env: {
+      PATH: process.env.PATH,
+      AWS_ACCESS_KEY_ID: config.s3accessKey,
+      AWS_SECRET_ACCESS_KEY: config.s3secretKey,
+      AWS_SESSION_TOKEN: config.s3sessionToken,
+      AWS_REGION: config.s3region
+    }
+  });
+  if (result.error) {
+    console.log(`Failed to run AWS CLI: ${result.error.message}`);
+  }
+  return result;
+}
+
 async function getFileSize(
   source: BucketConfig,
   awsCliPath = 'aws'
@@ -99,15 +117,7 @@ async function getFileSize(
     ],
     source.s3endpoint
   );
-  const { status, stdout, stderr } = spawnSync(awsCliPath, args, {
-    env: {
-      AWS_ACCESS_KEY_ID: source.s3accessKey,
-      AWS_SECRET_ACCESS_KEY: source.s3secretKey,
-      AWS_SESSION_TOKEN: source.s3sessionToken,
-      AWS_REGION: source.s3region
-    },
-    shell: true
-  });
+  const { status, stdout, stderr } = runAwsCli(awsCliPath, args, source);
   if (status !== 0) {
     if (stderr) {
       console.log(stderr.toString());
@@ -280,15 +290,7 @@ async function syncToLocal(
     ['sync', source.s3url.toString(), stagingDir],
     source.s3endpoint
   );
-  const { status, stderr } = spawnSync(awsCliPath, args, {
-    env: {
-      AWS_ACCESS_KEY_ID: source.s3accessKey,
-      AWS_SECRET_ACCESS_KEY: source.s3secretKey,
-      AWS_SESSION_TOKEN: source.s3sessionToken,
-      AWS_REGION: source.s3region
-    },
-    shell: true
-  });
+  const { status, stderr } = runAwsCli(awsCliPath, args, source);
   if (status !== 0) {
     if (stderr) {
       console.log(stderr.toString());
@@ -308,15 +310,7 @@ async function copyToLocal(
     ['cp', source.s3url.toString(), stagingDir],
     source.s3endpoint
   );
-  const { status, stderr } = spawnSync(awsCliPath, args, {
-    env: {
-      AWS_ACCESS_KEY_ID: source.s3accessKey,
-      AWS_SECRET_ACCESS_KEY: source.s3secretKey,
-      AWS_SESSION_TOKEN: source.s3sessionToken,
-      AWS_REGION: source.s3region
-    },
-    shell: true
-  });
+  const { status, stderr } = runAwsCli(awsCliPath, args, source);
   if (status !== 0) {
     if (stderr) {
       console.log(stderr.toString());
@@ -336,15 +330,7 @@ async function syncLocalToRemote(
     ['sync', stagingDir, dest.s3url.toString()],
     dest.s3endpoint
   );
-  const { status, stderr } = spawnSync(awsCliPath, args, {
-    env: {
-      AWS_ACCESS_KEY_ID: dest.s3accessKey,
-      AWS_SECRET_ACCESS_KEY: dest.s3secretKey,
-      AWS_SESSION_TOKEN: dest.s3sessionToken,
-      AWS_REGION: dest.s3region
-    },
-    shell: true
-  });
+  const { status, stderr } = runAwsCli(awsCliPath, args, dest);
   if (status !== 0) {
     if (stderr) {
       console.log(stderr.toString());
@@ -364,15 +350,7 @@ async function copyLocalToRemote(
     ['cp', filePath, dest.s3url.toString()],
     dest.s3endpoint
   );
-  const { status, stderr } = spawnSync(awsCliPath, args, {
-    env: {
-      AWS_ACCESS_KEY_ID: dest.s3accessKey,
-      AWS_SECRET_ACCESS_KEY: dest.s3secretKey,
-      AWS_SESSION_TOKEN: dest.s3sessionToken,
-      AWS_REGION: dest.s3region
-    },
-    shell: true
-  });
+  const { status, stderr } = runAwsCli(awsCliPath, args, dest);
   if (status !== 0) {
     if (stderr) {
       console.log(stderr.toString());
